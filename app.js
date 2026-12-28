@@ -41,8 +41,8 @@
   };
 
   const RESORT_OFFSETS = {
-    'hakuba-happo-one': [-26, -16],
-    'hakuba-goryu': [18, 16],
+    'hakuba-happo-one': [-12, -16],
+    'hakuba-goryu': [14, 15],
     'ryuoo-ski-park': [0, -14],
     'shiga-kogen': [8, 12],
   };
@@ -682,8 +682,8 @@
     const mobile = isMobile();
     map.fitBounds(bounds, {
       padding: mobile
-        ? { top: state.selectedId ? 112 : 68, bottom: 132, left: 32, right: 32 }
-        : { top: 82, bottom: 78, left: 56, right: state.layersOpen ? 250 : 96 },
+        ? { top: state.selectedId ? 116 : 68, bottom: 132, left: 44, right: 36 }
+        : { top: 82, bottom: 78, left: 66, right: state.layersOpen ? 250 : 96 },
       maxZoom,
       duration: 500,
     });
@@ -1088,10 +1088,13 @@
 
   // Selection Controllers
   function updateHud() {
+    const mapWrap = document.querySelector('.map-wrap');
     if (!state.selectedType || !state.selectedId) {
       selectionHudEl.hidden = true;
+      mapWrap?.classList.remove('has-hud');
       return;
     }
+    mapWrap?.classList.add('has-hud');
     if (state.selectedType === 'facility') {
       const fac = state.facilities.find((f) => f.id === state.selectedId);
       if (!fac) return;
@@ -1159,7 +1162,7 @@
     state.hoveredKey = null;
     detailViewEl.hidden = true;
     listViewEl.hidden = false;
-    selectionHudEl.hidden = true;
+    updateHud();
     refreshRouteSources();
     renderList();
     fitOverview();
@@ -1312,6 +1315,9 @@
     });
     $('mobileSheetFab').addEventListener('click', () => setMobileView('list'));
 
+    window.addEventListener('hashchange', () => {
+      if (!restoreFromHash()) clearSelection();
+    });
     window.addEventListener('resize', () => {
       layersBackdropEl.hidden = !(state.layersOpen && isMobile());
     });

@@ -1678,7 +1678,7 @@ code {
   font-size: 13px;
 }
 
-/* Desktop Legend Alignment */
+/* Desktop Legend & Zoom Control Clearance */
 @media (min-width: 769px) {
   .map-bottom-dock {
     align-items: flex-start;
@@ -1687,6 +1687,14 @@ code {
 
   .maplibregl-ctrl-bottom-left {
     display: none;
+  }
+
+  .map-wrap.has-hud .maplibregl-ctrl-top-left {
+    top: 66px;
+  }
+
+  .maplibregl-ctrl-top-left {
+    transition: top 0.16s ease;
   }
 }
 
