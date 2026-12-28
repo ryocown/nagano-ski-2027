@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Nagano Ski Trip · Jan 7–11, 2027 · Interactive Route Map</title>
+  <meta name="description" content="Interactive winter lodging and driving route map for Nagano Ski Trip (Jan 7–11, 2027 · 4 Nights · 3 Adults, 2-Way Split)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f172a'/><path d='M5 24L13 10l5 8 3-4 6 10H5z' fill='%2338bdf8'/><path d='M13 10l-3 5h6l-3-5z' fill='%23ffffff'/></svg>" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m8 3 4 8 5-5 5 15H2L8 3z"/>
+            <path d="M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Nagano Ski Trip</h1>
+          <p class="subtitle">Jan 7–11, 2027 · 4 Nights · 3 Adults (2-Way Split)</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="mode-switch" role="group" aria-label="Drive time mode">
+          <button type="button" class="mode-btn active" data-drive-mode="winter" title="Winter estimate: 1.25× dry + 15 min buffer for drives ≥25 min (1.25× for short transfers)">Winter Est.</button>
+          <button type="button" class="mode-btn" data-drive-mode="dry" title="OSRM dry-road baseline driving time">Dry OSRM</button>
+        </div>
+
+        <button type="button" class="info-btn" id="openInfoBtn" aria-haspopup="dialog" aria-controls="infoModal">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <span>Snow &amp; Drive Notes</span>
+        </button>
+
+        <button type="button" class="mobile-view-btn" id="mobileToggleBtn" aria-label="Toggle list and map view">
+          <span id="mobileToggleLabel">Map</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Split Workspace -->
+    <main class="workspace" data-mobile-view="map">
+      <!-- Left Sidebar -->
+      <aside class="sidebar" id="sidebar" aria-label="Lodging and resort explorer">
+        <!-- Quick Overview / Snow Ticker -->
+        <button type="button" class="snow-banner" id="snowBannerBtn">
+          <span class="snow-banner-dot"></span>
+          <span class="snow-banner-text" id="snowBannerText">
+            <strong>Dec 28 Snow:</strong> Shiga &amp; Myoko deepest · Hakuba lower bases thin · 4WD + studless required
+          </span>
+          <span class="snow-banner-more">Notes ↗</span>
+        </button>
+
+        <!-- List View -->
+        <div class="sidebar-list-view" id="listView">
+          <div class="controls-panel">
+            <div class="search-sort-row">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="search" id="searchInput" placeholder="Search stay, parking, onsen..." autocomplete="off" />
+              </div>
+              <select id="sortSelect" class="sort-select" aria-label="Sort stays">
+                <option value="avg">Avg Ski Drive</option>
+                <option value="price">Price (Low–High)</option>
+                <option value="rating">Rating (High–Low)</option>
+                <option value="closest">Closest Resort</option>
+              </select>
+            </div>
+
+            <div class="chip-row" id="areaChips" role="group" aria-label="Filter by area">
+              <button type="button" class="chip active" data-area="all">All</button>
+              <button type="button" class="chip" data-area="nagano">Nagano Stn</button>
+              <button type="button" class="chip" data-area="shiga">Shiga / Ryuoo</button>
+              <button type="button" class="chip" data-area="nozawa">Nozawa</button>
+              <button type="button" class="chip" data-area="hakuba">Hakuba</button>
+              <button type="button" class="chip" data-area="karuizawa">Karuizawa</button>
+            </div>
+
+            <div class="chip-row chip-row-secondary" role="group" aria-label="Feature filters">
+              <button type="button" class="chip chip-toggle" data-filter="freeCancel">Free Cancel</button>
+              <button type="button" class="chip chip-toggle" data-filter="fits4">Fits 4+</button>
+              <button type="button" class="chip chip-toggle" data-filter="under100k">≤¥100k ea</button>
+              <button type="button" class="chip chip-toggle" data-filter="noHeightLimit">Open/No H-Limit</button>
+            </div>
+
+            <div class="results-meta">
+              <span id="resultsCount">Loading stays…</span>
+              <button type="button" class="link-btn" id="resetFiltersBtn" hidden>Reset filters</button>
+            </div>
+          </div>
+
+          <div class="card-list" id="cardList">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+
+        <!-- Selected Detail View (Facility or Resort) -->
+        <div class="sidebar-detail-view" id="detailView" hidden>
+          <div class="detail-topbar">
+            <button type="button" class="back-btn" id="backToListBtn">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              <span>All Stays</span>
+            </button>
+            <div class="detail-topbar-actions">
+              <button type="button" class="ghost-btn" id="copyLinkBtn" title="Copy shareable link to this selection">Share link</button>
+              <button type="button" class="ghost-btn" id="clearSelectionBtn" title="Clear map routes">Clear</button>
+            </div>
+          </div>
+          <div class="detail-body" id="detailBody">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+      </aside>
+
+      <!-- Map Area -->
+      <section class="map-wrap" aria-label="Interactive map">
+        <div id="map"></div>
+
+        <!-- Top-right floating Layer Controls -->
+        <div class="map-panel map-layers" id="layerPanel">
+          <button type="button" class="map-panel-header" id="layerToggleHeader" aria-expanded="true">
+            <span>Layers</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="map-panel-body" id="layerPanelBody">
+            <label class="layer-item">
+              <input type="checkbox" data-layer="lodging" checked />
+              <span class="swatch swatch-lodging"></span>
+              <span>Lodging <small id="countLodging"></small></span>
+            </label>
+            <label class="layer-item">
+              <input type="checkbox" data-layer="resorts" checked />
+              <span class="swatch swatch-resort"></span>
+              <span>Ski Resorts <small id="countResorts"></small></span>
+            </label>
+            <label class="layer-item">
+              <input type="checkbox" data-layer="stations" checked />
+              <span class="swatch swatch-station"></span>
+              <span>Stations <small id="countStations"></small></span>
+            </label>
+            <label class="layer-item">
+              <input type="checkbox" data-layer="districts" checked />
+              <span class="swatch swatch-district"></span>
+              <span>Food &amp; Onsen <small id="countDistricts"></small></span>
+            </label>
+            <label class="layer-item">
+              <input type="checkbox" data-layer="warnings" checked />
+              <span class="swatch swatch-warning"></span>
+              <span>Warnings (Gas/R292)</span>
+            </label>
+            <div class="basemap-row" role="group" aria-label="Map style">
+              <button type="button" class="basemap-btn active" data-basemap="voyager">Voyager</button>
+              <button type="button" class="basemap-btn" data-basemap="positron">Light</button>
+              <button type="button" class="basemap-btn" data-basemap="osm">OSM</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Selection Pill (when routes are shown) -->
+        <div class="selection-hud" id="selectionHud" hidden>
+          <div class="selection-hud-text">
+            <strong id="hudTitle"></strong>
+            <span id="hudSubtitle"></span>
+          </div>
+          <button type="button" class="hud-btn" id="hudFitBtn" title="Fit all routes">Fit</button>
+          <button type="button" class="hud-btn hud-close" id="hudClearBtn" aria-label="Clear selection">×</button>
+        </div>
+
+        <!-- Bottom-left Legend -->
+        <div class="map-panel map-legend">
+          <div class="legend-title">
+            Drive Time <span id="legendModeLabel">(Winter Est.)</span>
+          </div>
+          <div class="legend-scale">
+            <span><i style="background:#059669"></i>≤30m</span>
+            <span><i style="background:#0284c7"></i>31–60m</span>
+            <span><i style="background:#d97706"></i>61–90m</span>
+            <span><i style="background:#e11d48"></i>&gt;90m</span>
+          </div>
+          <div class="legend-note" id="legendHint">
+            Click any hotel or ski resort to draw all routes
+          </div>
+        </div>
+
+        <!-- Mobile Quick Sheet Handle -->
+        <button type="button" class="mobile-sheet-fab" id="mobileSheetFab">
+          <span id="mobileSheetFabText">Browse 16 Stays</span>
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <!-- Snow & Drive Info Modal -->
+  <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="infoModalTitle">Snow Status &amp; Winter Driving Notes</h2>
+          <p class="modal-subtitle">Snapshot compiled Dec 28, 2026 for Jan 7–11, 2027 trip planning</p>
+        </div>
+        <button type="button" class="icon-close-btn" id="closeInfoBtn" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-body" id="infoModalBody">
+        <section class="info-section">
+          <h3>Snow Conditions (Late Dec 2026)</h3>
+          <p class="info-lead">Higher-elevation northern Nagano bases (Shiga Kogen, Myoko, Nozawa upper) currently hold the strongest early-season snowpack, while Hakuba lower village bases are thinner and more weather-dependent. Staying near Nagano Station hedges snow risk by putting 5 distinct regions within one drive.</p>
+          <div class="snow-mini-table-wrap" id="modalSnowTable"></div>
+        </section>
+
+        <section class="info-section info-grid">
+          <div class="info-card">
+            <h3>Rental Car &amp; Gear</h3>
+            <ul>
+              <li><strong>4WD + Studless (スタッドレス)</strong> winter tires are mandatory for January mountain roads in Nagano &amp; Niigata.</li>
+              <li><strong>No tire chains required?</strong> Always confirm whether the rental includes chains as backup; Japanese mountain highways sometimes enforce chain advisories during blizzards even on studless tires.</li>
+              <li><strong>Clearance / Height Limits:</strong> Roof racks/ski boxes or tall minivans (Alphard/StepWGN/Hiace) can exceed 2.1m underground lots (e.g., Tokyu #1). Outdoor flat lots avoid height restrictions.</li>
+              <li><strong>Cold prep:</strong> Ice scraper, snow brush, winter washer fluid, gloves, and offline maps downloaded before climbing into Yamanouchi/Shiga.</li>
+            </ul>
+          </div>
+          <div class="info-card info-card-warn">
+            <h3>Fuel &amp; Route Warnings</h3>
+            <ul>
+              <li><strong>NO gas stations on Shiga Kogen:</strong> Top up your tank in Nakano or Yudanaka before climbing Route 292 (Shiga-Kusatsu Kogen Road). Cold idling + steep climbs burn fuel faster.</li>
+              <li><strong>Route 292 Winter Closure:</strong> The high pass connecting Shiga Kogen eastward toward Kusatsu (Gunma) closes completely for winter; you must return the same way via Yamanouchi.</li>
+              <li><strong>Iiyama / Nozawa / Madarao:</strong> Watch for black ice on shaded bridge decks early in the morning and late afternoon.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="info-section">
+          <h3>Drive-Time Calculation &amp; Attribution</h3>
+          <p class="info-small">
+            Base routes (<code>distance_km</code> and <code>base_min</code>) are precomputed from public <strong>OSRM</strong> driving directions on OpenStreetMap road geometry for all <strong>112 lodging → ski resort pairs</strong>.
+            Because OSRM reflects dry, summer road speeds, <strong>Winter Est.</strong> applies a conservative buffer: <code>round(base_min × 1.25) + 15 min</code> for drives ≥25 min (mountain passes, snow-plowed traffic, parking), and <code>round(base_min × 1.25)</code> for short local transfers (&lt;25 min). Toggle <em>Winter Est. / Dry OSRM</em> in the top bar anytime.
+          </p>
+          <p class="info-small">
+            Pricing reflects Booking.com live checks for <strong>Jan 7–11, 2027 (4 nights, 3 adults)</strong>. Split amount divides the total equally by 2 payers. Always double-check final taxes, local onsen tax (¥150–300/person/night), and cancellation deadlines before booking.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>

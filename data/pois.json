@@ -1,0 +1,229 @@
+{
+  "generated_at": "2026-12-28",
+  "snow_banner": "Myoko & Shiga Kogen strongest · Hakuba lower bases thin · 4WD + studless + fill gas before R292",
+  "resorts": [
+    {
+      "id": "shiga-kogen",
+      "short_name": "Shiga Kogen",
+      "name": "Shiga Kogen (Ichinose / Yakebitaiyama)",
+      "name_jp": "志賀高原スキー場（一の瀬・焼額山）",
+      "region": "North Nagano",
+      "lat": 36.75111,
+      "lng": 138.51506,
+      "snow_depth": "20–40 cm base (Yakebitaiyama ~40 cm; Ichinose 20–30 cm; Okushiga 20–30 cm; deeper on upper ridges)",
+      "snow_status": "See official live report",
+      "lift_pass": "¥9,500",
+      "lift_note": "¥9,500 window / ¥8,500 online advance (All-Mountain 18 areas, +¥500 IC deposit)",
+      "url": "https://shigakogen-ski.or.jp/",
+      "description": "Highest elevation in Nagano (up to 2,307 m); strongest cold retention & snowmaking. Steep icy R292 approach; 4WD + studless + chains required."
+    },
+    {
+      "id": "nozawa-onsen",
+      "short_name": "Nozawa",
+      "name": "Nozawa Onsen Ski Resort (Nagasaka Gondola)",
+      "name_jp": "野沢温泉スキー場（長坂ゴンドラ）",
+      "region": "North Nagano",
+      "lat": 36.9174,
+      "lng": 138.4485,
+      "snow_depth": "35–60 cm (Yamabiko 1,407m ~60 cm; Hikage 50–60 cm; Nagasaka base 35–40 cm)",
+      "snow_status": "See official live report",
+      "lift_pass": "¥7,800",
+      "lift_note": "¥7,800 window / ¥7,500 partner (+¥500 IC deposit)",
+      "url": "https://nozawaski.com/",
+      "description": "Historic onsen village + Nagasaka/Hikage gondolas. Upper Yamabiko/Uenotaira open; lower village runs thin early season."
+    },
+    {
+      "id": "ryuoo-ski-park",
+      "short_name": "Ryuoo",
+      "name": "Ryuoo Ski Park (Ropeway Base)",
+      "name_jp": "竜王スキーパーク（ロープウェイ山麓駅）",
+      "region": "North Nagano",
+      "lat": 36.77898,
+      "lng": 138.47176,
+      "snow_depth": "Check live report at ryuoo.com (Kita-Shiga early-season snowmaking + late-Dec storm)",
+      "snow_status": "See official live report",
+      "lift_pass": "¥6,200",
+      "lift_note": "¥6,000 weekday / ¥6,200 weekend & holiday (+¥500 IC deposit)",
+      "url": "https://ryuoo.com/",
+      "description": "Budget-friendly Kita-Shiga resort with 166-person Sora Terrace ropeway. True ski-in/out options at base."
+    },
+    {
+      "id": "madarao",
+      "short_name": "Madarao",
+      "name": "Madarao Mountain Resort",
+      "name_jp": "斑尾高原スキー場",
+      "region": "North Nagano",
+      "lat": 36.8526,
+      "lng": 138.293,
+      "snow_depth": "44–53 cm base (~5 lifts / 10–16 courses open)",
+      "snow_status": "See official live report",
+      "lift_pass": "¥8,800",
+      "lift_note": "¥8,800–¥9,000 window / ~¥7,000 online (All-Mountain w/ Tangram)",
+      "url": "https://www.madarao.jp/",
+      "description": "Known for tree runs & powder; 45–60 min from Nagano Stn via Iiyama IC."
+    },
+    {
+      "id": "myoko-akakura",
+      "short_name": "Myoko",
+      "name": "Myoko Akakura Kanko / Onsen",
+      "name_jp": "妙高赤倉観光リゾート・赤倉温泉スキー場",
+      "region": "Myoko (Niigata)",
+      "lat": 36.89141,
+      "lng": 138.16612,
+      "snow_depth": "70–80 cm (Akakura Kanko); ~60 cm base (Akakura Onsen, opened Dec 27)",
+      "snow_status": "Strongest early base",
+      "lift_pass": "¥7,000",
+      "lift_note": "Approx. ¥7,000–¥7,500 typical 1-day adult (verify on official site)",
+      "url": "https://akr-ski.com/",
+      "description": "Strongest natural base among Nagano/Niigata border resorts late Dec 2026; heavy Sea-of-Japan powder belt."
+    },
+    {
+      "id": "hakuba-happo-one",
+      "short_name": "Happo-One",
+      "name": "Hakuba Happo-One (Happo Gondola Adam)",
+      "name_jp": "白馬八方尾根スキー場（八方ゴンドラ アダム）",
+      "region": "Hakuba Valley",
+      "lat": 36.70115,
+      "lng": 137.82593,
+      "snow_depth": "Upper/mid 60–140 cm; base 10–60 cm (Usagidaira, Kurobishi, Panorama open)",
+      "snow_status": "Upper strong, lower thin",
+      "lift_pass": "¥11,100",
+      "lift_note": "¥11,100 Hakuba Valley All-Mountain 1-day pass (+¥500 IC deposit)",
+      "url": "https://www.happo-one.jp/",
+      "description": "Flagship Olympic resort ~60 min from Nagano Stn via Olympic Road. Strong upper mountain; thin base early season."
+    },
+    {
+      "id": "hakuba-goryu",
+      "short_name": "Goryu",
+      "name": "Able Hakuba Goryu (Escal Plaza)",
+      "name_jp": "エイブル白馬五竜（エスカルプラザ）",
+      "region": "Hakuba Valley",
+      "lat": 36.6905,
+      "lng": 137.8484,
+      "snow_depth": "Upper 60–190 cm (Alps Daira); base 15–30 cm (Toomi)",
+      "snow_status": "Upper strong, lower thin",
+      "lift_pass": "¥11,100",
+      "lift_note": "¥11,100 Hakuba Valley All-Mountain 1-day pass (+¥500 IC deposit)",
+      "url": "https://www.hakubagoryu.jp/",
+      "description": "Linked to Hakuba47 via summit; vast free parking at Escal Plaza. Download via Telecabin when lower runs are thin."
+    }
+  ],
+  "stations": [
+    {
+      "id": "jr-nagano-station",
+      "name": "JR Nagano Station",
+      "name_jp": "JR長野駅",
+      "lat": 36.6431,
+      "lng": 138.1881,
+      "description": "Hokuriku Shinkansen from Tokyo (~80–90 min, ¥8,250) & Ltd Exp Shinano from Kyoto/Nagoya (~3–3.5h, ¥12k–14k). Best central base & pickup hub."
+    },
+    {
+      "id": "jr-karuizawa-station",
+      "name": "JR Karuizawa Station",
+      "name_jp": "JR軽井沢駅",
+      "lat": 36.3426,
+      "lng": 138.6351,
+      "description": "Hokuriku Shinkansen gateway (~65–75 min from Tokyo). Southern option near outlets & resorts; longer drive to northern powder resorts."
+    },
+    {
+      "id": "jr-iiyama-station",
+      "name": "JR Iiyama Station",
+      "name_jp": "JR飯山駅",
+      "lat": 36.8477,
+      "lng": 138.3592,
+      "description": "Hokuriku Shinkansen stop; bus gateway for Nozawa Onsen (~25 min) and Madarao (~30 min)."
+    },
+    {
+      "id": "nagaden-yudanaka-station",
+      "name": "Nagaden Yudanaka Station",
+      "name_jp": "長野電鉄 湯田中駅",
+      "lat": 36.7417,
+      "lng": 138.4147,
+      "description": "Terminus of Nagano Electric Railway; gateway to Shibu Onsen, Snow Monkey Park, and Shiga Kogen (Route 292)."
+    },
+    {
+      "id": "jr-hakuba-station",
+      "name": "JR Hakuba Station",
+      "name_jp": "JR白馬駅",
+      "lat": 36.6957,
+      "lng": 137.8635,
+      "description": "JR Oito Line; direct Ltd Exp Azusa from Shinjuku (3h40–4h, ¥8,270) or Alpico bus from Nagano Stn (~70 min, ¥3,500)."
+    }
+  ],
+  "districts": [
+    {
+      "id": "nagano-zenkoji-guchi-dining",
+      "name": "Nagano Station Zenkoji-guchi Izakaya & Dining District",
+      "name_jp": "長野駅 善光寺口 飲食・居酒屋街",
+      "kind": "food",
+      "lat": 36.6442,
+      "lng": 138.1872,
+      "description": "Main walkable dinner hub right outside Nagano Station. Highlights: 信州長屋酒場 (Shinshu izakaya), 雪室熟成そば 大人 (soba), 鳥テツ (yakitori), MIDORI みよ田 (soba)."
+    },
+    {
+      "id": "zenkoji-temple",
+      "name": "Zenko-ji Temple & Monzen-machi",
+      "name_jp": "善光寺・門前町",
+      "kind": "temple",
+      "lat": 36.66167,
+      "lng": 138.18778,
+      "description": "1,400-year-old landmark temple ~20 min walk north of Nagano Station, lined with soba, oyaki, and cafe storefronts. Great non-ski backup."
+    },
+    {
+      "id": "shibu-onsen",
+      "name": "Shibu Onsen Historic Strip (9 Sotoyu Baths)",
+      "name_jp": "渋温泉（九湯めぐり）",
+      "kind": "onsen",
+      "lat": 36.7371,
+      "lng": 138.4239,
+      "description": "Atmospheric cobblestone hot-spring town with 9 public sotoyu bathhouses (key for ryokan guests). Note: visitor lot across bridge may close in winter."
+    },
+    {
+      "id": "yudanaka-onsen",
+      "name": "Yudanaka Onsen Town",
+      "name_jp": "湯田中温泉",
+      "kind": "onsen",
+      "lat": 36.7405,
+      "lng": 138.4142,
+      "description": "Walkable base near Yudanaka Station with free ryokan parking & dining: Japanese Dining GOEN, HAKKO Yamanouchi (craft beer), Matsumi Shokudo."
+    },
+    {
+      "id": "nozawa-oyu-strip",
+      "name": "Nozawa Onsen Village / Oyu Strip",
+      "name_jp": "野沢温泉村・大湯通り",
+      "kind": "onsen",
+      "lat": 36.92323,
+      "lng": 138.44814,
+      "description": "Compact historic village centered on Oyu public bath with free sotoyu baths, izakayas, ramen, and local craft breweries."
+    },
+    {
+      "id": "hakuba-echoland-happo",
+      "name": "Hakuba Happo / Echoland Dining Area",
+      "name_jp": "白馬八方・エコーランド飲食街",
+      "kind": "food",
+      "lat": 36.6925,
+      "lng": 137.845,
+      "description": "Highest density of walkable bars, izakayas, ramen, and international dining in Hakuba Valley."
+    },
+    {
+      "id": "snow-monkey-park-parking",
+      "name": "Jigokudani Snow Monkey Park (Kanbayashi Trailhead Parking)",
+      "name_jp": "地獄谷野猿公苑（上林温泉駐車場）",
+      "kind": "monkey",
+      "lat": 36.731,
+      "lng": 138.4454,
+      "description": "Winter parking area for Snow Monkey Park (upper summer road closed Dec–Mar). Allow 30–40 min walk on snow-packed forest trail; fills fast on holidays."
+    }
+  ],
+  "warnings": [
+    {
+      "id": "yamanouchi-last-gas-warning",
+      "name": "LAST GAS STATION — Route 292 Gateway (No Gas on Shiga Kogen)",
+      "name_jp": "最終給油所エリア（国道292号・志賀高原にガソリンスタンド無し）",
+      "kind": "warning",
+      "lat": 36.7365,
+      "lng": 138.4315,
+      "description": "Top off fuel in Yamanouchi before climbing Route 292! There are NO gas stations up on Shiga Kogen. Carry snow chains & confirm studless winter tires (checkpoints enforced in heavy snow)."
+    }
+  ]
+}
