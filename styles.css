@@ -1669,9 +1669,19 @@ code {
     pointer-events: auto;
   }
 
+  .leaflet-control-zoom {
+    display: none;
+  }
+
+  .leaflet-control-attribution {
+    font-size: 8.5px !important;
+    line-height: 1.2 !important;
+    padding: 1px 4px !important;
+  }
+
   .workspace[data-mobile-view="map"] .mobile-sheet-fab {
     display: inline-flex;
-    bottom: 14px;
+    bottom: 30px;
     padding: 9px 17px;
     font-size: 12.5px;
   }
@@ -1690,7 +1700,7 @@ code {
   }
 
   .selection-hud {
-    top: 52px;
+    top: 48px;
     left: 10px;
     right: 10px;
     max-width: none;
@@ -1698,7 +1708,7 @@ code {
   }
 
   .map-legend {
-    bottom: 58px;
+    bottom: 72px;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
@@ -1708,6 +1718,16 @@ code {
     border-radius: 999px;
     white-space: nowrap;
     max-width: calc(100% - 20px);
+  }
+
+  .drive-map-label {
+    font-size: 9.5px;
+    padding: 2px 5.5px;
+    border-width: 1.25px;
+  }
+
+  .label-km {
+    display: none;
   }
 
   .legend-title {

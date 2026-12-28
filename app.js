@@ -362,8 +362,8 @@
 
     // Ski Resorts (apply tiny pixel offsets where two bases sit <3km apart so labels never collide)
     const RESORT_ANCHORS = {
-      'hakuba-happo-one': [20, 18],
-      'hakuba-goryu': [-16, -12],
+      'hakuba-happo-one': [10, 16],
+      'hakuba-goryu': [-12, -12],
       'ryuoo-ski-park': [0, 12],
       'shiga-kogen': [0, -10],
     };
@@ -552,7 +552,7 @@
         const label = L.marker(labelCoord, {
           icon: L.divIcon({
             className: '',
-            html: `<div class="drive-map-label" style="background:${col}">${formatMins(mins)} · ${Math.round(route.distance_km)}km${route.fallback ? '*' : ''}</div>`,
+            html: `<div class="drive-map-label" style="background:${col}">${formatMins(mins)}<span class="label-km"> · ${Math.round(route.distance_km)}km</span>${route.fallback ? '*' : ''}</div>`,
             iconSize: [0, 0],
           }),
           zIndexOffset: 500,
@@ -631,8 +631,8 @@
     if (fit && boundsPts.length >= 2) {
       const isDesktop = window.innerWidth > 900;
       map.fitBounds(L.latLngBounds(boundsPts), {
-        paddingTopLeft: isDesktop ? [58, 76] : [36, 108],
-        paddingBottomRight: isDesktop ? [218, 78] : [36, 98],
+        paddingTopLeft: isDesktop ? [58, 76] : [54, 108],
+        paddingBottomRight: isDesktop ? [218, 78] : [48, 120],
         maxZoom: 12,
         animate: true,
       });
@@ -932,8 +932,8 @@
     if (pts.length) {
       const isDesktop = window.innerWidth > 900;
       map.fitBounds(L.latLngBounds(pts), {
-        paddingTopLeft: isDesktop ? [48, 56] : [32, 62],
-        paddingBottomRight: isDesktop ? [210, 74] : [32, 92],
+        paddingTopLeft: isDesktop ? [48, 56] : [56, 62],
+        paddingBottomRight: isDesktop ? [210, 74] : [52, 118],
         maxZoom: 10,
       });
     }
