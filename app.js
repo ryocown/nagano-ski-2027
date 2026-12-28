@@ -360,13 +360,20 @@
       facilityMarkers.set(f.id, m);
     }
 
-    // Ski Resorts
+    // Ski Resorts (apply tiny pixel offsets where two bases sit <3km apart so labels never collide)
+    const RESORT_ANCHORS = {
+      'hakuba-happo-one': [20, 18],
+      'hakuba-goryu': [-16, -12],
+      'ryuoo-ski-park': [0, 12],
+      'shiga-kogen': [0, -10],
+    };
     for (const r of state.resorts) {
       const shortName = r.short_name || r.name.replace(/ Ski Resort| Mountain Resort| Onsen/gi, '');
       const icon = L.divIcon({
         className: '',
         html: `<div class="marker-resort" title="${escapeHtml(r.name)}"><span>⛷</span><span>${escapeHtml(shortName)}</span></div>`,
         iconSize: [0, 0],
+        iconAnchor: RESORT_ANCHORS[r.id] || [0, 0],
       });
       const m = L.marker([r.lat, r.lng], { icon, zIndexOffset: 340 });
       m.on('click', () => selectResort(r.id, { focusMap: true }));
@@ -541,7 +548,7 @@
         line.on('mouseout', () => highlightRouteKey(null));
         line.on('click', () => selectResort(r.id, { focusMap: true }));
 
-        const labelCoord = pickLabelPoint(coords, [r.lat, r.lng], 0.78);
+        const labelCoord = pickLabelPoint(coords, [r.lat, r.lng], 0.56);
         const label = L.marker(labelCoord, {
           icon: L.divIcon({
             className: '',
@@ -603,7 +610,7 @@
         line.on('mouseout', () => highlightRouteKey(null));
         line.on('click', () => selectFacility(f.id, { focusMap: true }));
 
-        const labelCoord = pickLabelPoint(coords, [f.lat, f.lng], 0.25);
+        const labelCoord = pickLabelPoint(coords, [f.lat, f.lng], 0.42);
         const label = L.marker(labelCoord, {
           icon: L.divIcon({
             className: '',
@@ -622,9 +629,10 @@
     }
 
     if (fit && boundsPts.length >= 2) {
+      const isDesktop = window.innerWidth > 900;
       map.fitBounds(L.latLngBounds(boundsPts), {
-        paddingTopLeft: [48, 66],
-        paddingBottomRight: [48, 76],
+        paddingTopLeft: isDesktop ? [58, 76] : [36, 108],
+        paddingBottomRight: isDesktop ? [218, 78] : [36, 98],
         maxZoom: 12,
         animate: true,
       });
@@ -922,9 +930,10 @@
     for (const f of state.facilities) pts.push([f.lat, f.lng]);
     for (const r of state.resorts) pts.push([r.lat, r.lng]);
     if (pts.length) {
+      const isDesktop = window.innerWidth > 900;
       map.fitBounds(L.latLngBounds(pts), {
-        paddingTopLeft: [44, 52],
-        paddingBottomRight: [44, 72],
+        paddingTopLeft: isDesktop ? [48, 56] : [32, 62],
+        paddingBottomRight: isDesktop ? [210, 74] : [32, 92],
         maxZoom: 10,
       });
     }

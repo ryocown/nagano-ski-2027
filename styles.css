@@ -653,12 +653,18 @@ code {
   gap: 14px;
 }
 
+.detail-body > *,
+.card-list > * {
+  flex-shrink: 0;
+}
+
 .gallery-wrap {
   position: relative;
   border-radius: var(--radius-md);
   overflow: hidden;
   background: #e2e8f0;
   aspect-ratio: 16 / 10;
+  min-height: 190px;
 }
 
 .gallery-wrap img {
