@@ -754,10 +754,40 @@
   }
 
   // Render Sidebar List
+  function updateFab() {
+    const fab = $('mobileSheetFab');
+    if (state.selectedType && state.selectedId) {
+      mobileSheetFabTextEl.textContent = 'View Details';
+      fab.classList.add('has-selection');
+    } else {
+      const count = getFilteredFacilities().length;
+      mobileSheetFabTextEl.textContent = `Browse ${count} Stays`;
+      fab.classList.remove('has-selection');
+    }
+  }
+
+  function openSelectedDetails() {
+    if (!state.selectedType || !state.selectedId) {
+      setMobileView('list');
+      return;
+    }
+    if (state.selectedType === 'facility') {
+      const fac = state.facilities.find((f) => f.id === state.selectedId);
+      if (fac) renderFacilityDetail(fac);
+    } else if (state.selectedType === 'resort') {
+      const resort = state.resorts.find((r) => r.id === state.selectedId);
+      if (resort) renderResortDetail(resort);
+    }
+    listViewEl.hidden = true;
+    detailViewEl.hidden = false;
+    detailBodyEl.scrollTop = 0;
+    if (isMobile()) setMobileView('list');
+  }
+
   function renderList() {
     const list = getFilteredFacilities();
     resultsCountEl.textContent = `Showing ${list.length} of ${state.facilities.length} stays`;
-    mobileSheetFabTextEl.textContent = `Browse ${list.length} Stays`;
+    updateFab();
     resetFiltersBtn.hidden = !hasActiveFilters();
     applyMarkerVisibility();
 
@@ -1092,6 +1122,7 @@
     if (!state.selectedType || !state.selectedId) {
       selectionHudEl.hidden = true;
       mapWrap?.classList.remove('has-hud');
+      updateFab();
       return;
     }
     mapWrap?.classList.add('has-hud');
@@ -1108,6 +1139,7 @@
       hudSubtitleEl.textContent = `${state.facilities.length} stays · ${r.lift_pass || ''}`;
       selectionHudEl.hidden = false;
     }
+    updateFab();
   }
 
   function selectFacility(id, { focusMap = false, openDetail = true } = {}) {
@@ -1244,6 +1276,14 @@
     });
     $('clearSelectionBtn').addEventListener('click', clearSelection);
     $('hudClearBtn').addEventListener('click', clearSelection);
+    $('hudDetailsBtn').addEventListener('click', openSelectedDetails);
+    $('hudTextBtn').addEventListener('click', openSelectedDetails);
+    $('hudTextBtn').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openSelectedDetails();
+      }
+    });
     $('hudFitBtn').addEventListener('click', () => {
       state.focusedRouteKey = null;
       refreshRouteSources();
@@ -1313,7 +1353,10 @@
     $('mobileToggleBtn').addEventListener('click', () => {
       setMobileView(workspaceEl.dataset.mobileView === 'map' ? 'list' : 'map');
     });
-    $('mobileSheetFab').addEventListener('click', () => setMobileView('list'));
+    $('mobileSheetFab').addEventListener('click', () => {
+      if (state.selectedType && state.selectedId) openSelectedDetails();
+      else setMobileView('list');
+    });
 
     window.addEventListener('hashchange', () => {
       if (!restoreFromHash()) clearSelection();

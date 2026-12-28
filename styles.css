@@ -1072,6 +1072,11 @@ code {
   min-width: 0;
   display: flex;
   flex-direction: column;
+  cursor: pointer;
+}
+
+.selection-hud-text:hover strong {
+  text-decoration: underline;
 }
 
 .selection-hud-text strong {
@@ -1095,12 +1100,21 @@ code {
   border: none;
   color: #fff;
   border-radius: 8px;
-  padding: 6px 10px;
+  padding: 6px 9px;
   min-height: 32px;
   font-size: 11.5px;
   font-weight: 700;
   cursor: pointer;
   flex-shrink: 0;
+}
+
+.hud-details-btn {
+  background: #0284c7;
+  color: #fff;
+}
+
+.hud-details-btn:hover {
+  background: #0369a1;
 }
 
 .hud-close {
@@ -1328,6 +1342,11 @@ code {
   box-shadow: var(--shadow-lg);
   cursor: pointer;
   pointer-events: auto;
+  transition: background 0.15s ease;
+}
+
+.mobile-sheet-fab.has-selection {
+  background: #0284c7;
 }
 
 /* Custom MapLibre DOM Markers */
@@ -1778,6 +1797,22 @@ code {
   }
 
   /* Layers opens as a sleek bottom sheet on mobile — NEVER overlaps HUD */
+  .selection-hud {
+    gap: 5px;
+    padding: 7px 7px 7px 10px;
+  }
+
+  .hud-btn {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+
+  .layers-fab {
+    padding: 0 10px;
+    font-size: 12px;
+    min-height: 38px;
+  }
+
   .layers-backdrop {
     display: block;
     position: fixed;
