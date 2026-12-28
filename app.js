@@ -294,7 +294,7 @@
         return `
           <button type="button" class="stay-card ${isSelected ? 'selected' : ''}" data-facility-id="${escapeHtml(f.id)}">
             <div class="stay-thumb">
-              <img src="${escapeHtml(thumb)}" alt="${escapeHtml(f.name)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_SVG}'" />
+              <img src="${escapeHtml(thumb)}" alt="${escapeHtml(f.name)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${FALLBACK_SVG}'" />
               <span class="rating-pill">${f.rating ? f.rating.toFixed(1) : 'New'}</span>
             </div>
             <div class="stay-card-body">
