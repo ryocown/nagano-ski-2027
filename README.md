@@ -1,25 +1,24 @@
 # Nagano Ski Trip · Jan 7–11, 2027
 
-Interactive static web map comparing **16 verified stays** and **7 ski resorts** across Nagano & Myoko for **Jan 7–11, 2027 (4 Nights · 3 Adults, 2-Way Split)**, with precomputed real road driving routes.
+Mobile-first interactive vector map comparing **16 verified stays** and **7 ski resorts** across Nagano & Myoko for **Jan 7–11, 2027 (4 Nights · 3 Adults, 2-Way Split)**, powered by **MapLibre GL JS**, **OpenFreeMap** vector tiles, and precomputed **OSRM** road routes.
 
 **Live Map:** https://ryocown.github.io/nagano-ski-2027/
 
 ## Features
-- **Click any stay** (card or pin) to draw all 7 color-coded driving routes to each ski resort (`≤30m`, `31–60m`, `61–90m`, `>90m`), permanent drive-time pills, photo gallery, parking & height-limit notes, cancellation status, 2-way split pricing, and direct Booking.com link.
-- **Click any ski resort** to reverse-highlight drive times from all 16 stays plus late-December snow depth and lift pass reference pricing.
-- **Winter Est. / Dry OSRM toggle** comparing dry-road OSRM times against a conservative winter mountain buffer (`1.25× dry + 15 min` for drives ≥25 min; `1.25×` for short local transfers).
-- **Layer toggles** for Lodging, Ski Resorts, JR/Nagaden Stations, Food & Onsen Districts, and Route 292 / No-Gas Warnings.
-- **Area & feature filters** (`Nagano Stn`, `Shiga / Ryuoo`, `Nozawa`, `Hakuba`, `Karuizawa`, `Free Cancel`, `Fits 4+`, `≤¥100k ea`, `No H-Limit`) and sorting by Avg Ski Drive, Price, Rating, or Closest Resort.
+- **GPU-accelerated vector map** (MapLibre GL JS 4.7.1 + OpenFreeMap Liberty / Bright / Positron styles) with zero API keys and crisp collision-avoiding drive-time pill labels.
+- **Click any stay** (or its `Map` button) to draw all 7 color-coded winter driving routes (`≤30m`, `31–60m`, `61–90m`, `>90m`), photo gallery, parking & height-limit notes, cancellation status, 2-way split pricing, sticky bottom `Show on Map` / `Booking.com ↗` / `Google Maps ↗` action bar, and per-resort Google Maps driving directions.
+- **Click any ski resort** to reverse-highlight winter drive times from all 16 stays alongside late-December snow depth and lift pass reference pricing.
+- **Mobile-first UI**: untruncated compact header, `Layers` bottom sheet on phones (never overlaps the route HUD), stacked snow report cards (zero clipped tables), and `100dvh` safe-area layout.
+- **Filters & sorting**: `Nagano Stn`, `Shiga / Ryuoo`, `Nozawa`, `Hakuba`, `Karuizawa`, `Free Cancel`, `Fits 4+`, `≤¥100k ea`, `No H-Limit`, plus sort by Avg Ski Drive, Price, Rating, or Closest Resort.
 - **Zero build step** — pure static HTML/CSS/JS served directly from GitHub Pages.
 
 ## Refreshing Driving Routes
 ```bash
 python3 scripts/fetch_routes.py
 ```
-Fetches all 112 facility → resort routes from public OSRM with polite pacing and saves simplified polylines to `data/routes.json`.
 
 ## Attribution
-- Map tiles: Esri World Topo Map, [GSI Japan Pale](https://maps.gsi.go.jp/development/ichiran.html), & [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
+- Vector tiles: [OpenFreeMap](https://openfreemap.org/) & [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
 - Routing: [OSRM](https://project-osrm.org/)
-- Mapping library: [Leaflet](https://leafletjs.com/)
+- Map engine: [MapLibre GL JS](https://maplibre.org/)
 - Lodging & pricing snapshots: Booking.com live checks (Dec 28, 2026) for Jan 7–11, 2027
