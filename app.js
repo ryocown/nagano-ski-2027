@@ -1364,6 +1364,31 @@
     window.addEventListener('resize', () => {
       layersBackdropEl.hidden = !(state.layersOpen && isMobile());
     });
+
+    // Tap empty map area to deselect active stay/resort
+    map.on('click', (e) => {
+      if (!state.selectedType || !state.selectedId) return;
+      const target = e.originalEvent?.target;
+      if (
+        target &&
+        target.closest &&
+        target.closest('.maplibregl-marker, .maplibregl-popup, .maplibregl-ctrl, .map-top-stack, .map-bottom-dock, .layers-panel')
+      ) {
+        return;
+      }
+      const interactiveLayers = [
+        'routes-line',
+        'route-labels-layer',
+        'stations-circle',
+        'districts-circle',
+        'warnings-circle',
+        'warnings-symbol',
+      ].filter((id) => map.getLayer(id));
+      if (interactiveLayers.length && map.queryRenderedFeatures(e.point, { layers: interactiveLayers }).length > 0) {
+        return;
+      }
+      clearSelection();
+    });
   }
 
   function restoreFromHash() {
