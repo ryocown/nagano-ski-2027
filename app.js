@@ -47,7 +47,7 @@
     selectedType: null, // 'facility' | 'resort' | null
     selectedId: null,
     galleryIdx: 0,
-    basemap: 'voyager',
+    basemap: 'topo',
     hoveredKey: null,
     layersVisible: {
       lodging: true,
@@ -81,31 +81,30 @@
   });
 
   const BASEMAPS = {
-    voyager: L.tileLayer(
-      'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
+    topo: L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
       {
         attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-        subdomains: 'abcd',
-        maxZoom: 19,
+          'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, GeoTechnologies, OpenStreetMap contributors',
+        maxZoom: 18,
       }
     ),
-    positron: L.tileLayer(
-      'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
+    pale: L.tileLayer(
+      'https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',
       {
         attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-        subdomains: 'abcd',
-        maxZoom: 19,
+          '&copy; <a href="https://maps.gsi.go.jp/development/ichiran.html">Geospatial Information Authority of Japan (GSI)</a>',
+        minZoom: 5,
+        maxZoom: 18,
       }
     ),
-    osm: L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    osm: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution:
         '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       maxZoom: 19,
     }),
   };
-  BASEMAPS.voyager.addTo(map);
+  BASEMAPS.topo.addTo(map);
 
   const layerGroups = {
     routesCasing: L.layerGroup().addTo(map),
@@ -369,7 +368,7 @@
         html: `<div class="marker-resort" title="${escapeHtml(r.name)}"><span>⛷</span><span>${escapeHtml(shortName)}</span></div>`,
         iconSize: [0, 0],
       });
-      const m = L.marker([r.lat, r.lng], { icon, zIndexOffset: 300 });
+      const m = L.marker([r.lat, r.lng], { icon, zIndexOffset: 340 });
       m.on('click', () => selectResort(r.id, { focusMap: true }));
       m.bindTooltip(
         `<strong>${escapeHtml(r.name)}</strong><br/>Snow: ${escapeHtml(r.snow_depth || 'See notes')} · Pass: ${escapeHtml(r.lift_pass || '—')}`,
@@ -1126,6 +1125,16 @@
   // Boot
   async function init() {
     bindEvents();
+    // Collapse Layers panel by default on mobile so more map is visible
+    if (window.innerWidth <= 768) {
+      $('layerToggleHeader').setAttribute('aria-expanded', 'false');
+      $('layerPanelBody').hidden = true;
+    }
+    const updateZoomClass = () => {
+      map.getContainer().classList.toggle('zoom-overview', map.getZoom() <= 10);
+    };
+    map.on('zoomend', updateZoomClass);
+    updateZoomClass();
     try {
       const [facRes, poiRes, routeRes] = await Promise.all([
         fetch('data/facilities.json'),

@@ -19,7 +19,7 @@ python3 scripts/fetch_routes.py
 Fetches all 112 facility → resort routes from public OSRM with polite pacing and saves simplified polylines to `data/routes.json`.
 
 ## Attribution
-- Map tiles: [CARTO Basemaps](https://carto.com/attributions) & [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
+- Map tiles: Esri World Topo Map, [GSI Japan Pale](https://maps.gsi.go.jp/development/ichiran.html), & [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
 - Routing: [OSRM](https://project-osrm.org/)
 - Mapping library: [Leaflet](https://leafletjs.com/)
 - Lodging & pricing snapshots: Booking.com live checks (Dec 28, 2026) for Jan 7–11, 2027
