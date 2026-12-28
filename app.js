@@ -932,8 +932,8 @@
     if (pts.length) {
       const isDesktop = window.innerWidth > 900;
       map.fitBounds(L.latLngBounds(pts), {
-        paddingTopLeft: isDesktop ? [48, 56] : [56, 62],
-        paddingBottomRight: isDesktop ? [210, 74] : [52, 118],
+        paddingTopLeft: isDesktop ? [48, 56] : [30, 62],
+        paddingBottomRight: isDesktop ? [210, 74] : [30, 114],
         maxZoom: 10,
       });
     }
