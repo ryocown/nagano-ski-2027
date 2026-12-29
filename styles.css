@@ -346,6 +346,24 @@ code {
   color: var(--accent-dark);
 }
 
+.chip-bed3.active {
+  background: #e0e7ff;
+  border-color: #6366f1;
+  color: #3730a3;
+}
+
+.chip-bed4.active {
+  background: #f3e8ff;
+  border-color: #a855f7;
+  color: #6b21a8;
+}
+
+.chip-whole.active {
+  background: #ccfbf1;
+  border-color: #14b8a6;
+  color: #115e59;
+}
+
 .results-meta {
   display: flex;
   align-items: center;
@@ -519,11 +537,24 @@ code {
   color: var(--text-muted);
 }
 
+.stay-card.sold-out {
+  opacity: 0.72;
+  background: #f8fafc;
+}
+
+.stay-card.sold-out .stay-thumb img {
+  filter: grayscale(40%);
+}
+
 .mini-badge.green { background: var(--green-soft); color: #065f46; }
 .mini-badge.blue { background: var(--blue-soft); color: #075985; }
 .mini-badge.amber { background: var(--amber-soft); color: #92400e; }
 .mini-badge.rose { background: var(--rose-soft); color: #9f1239; }
 .mini-badge.violet { background: var(--violet-soft); color: #5b21b6; }
+.mini-badge.indigo { background: #e0e7ff; color: #3730a3; }
+.mini-badge.purple { background: #f3e8ff; color: #6b21a8; }
+.mini-badge.teal { background: #ccfbf1; color: #115e59; }
+.mini-badge.soldout { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
 
 .stay-card-footer {
   display: flex;
@@ -1379,6 +1410,11 @@ code {
 
 .marker-lodging.dimmed {
   opacity: 0.28;
+}
+
+.marker-lodging.sold-out {
+  background: #64748b;
+  text-decoration: line-through;
 }
 
 .marker-resort {

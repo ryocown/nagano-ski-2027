@@ -25,7 +25,12 @@
     ],
     "address": "〒380-0824 長野県, 長野市, 南石堂町1346",
     "review_count": 2722,
-    "cancel_detail": "Free cancellation"
+    "cancel_detail": "Free cancellation",
+    "is_3_bed": true,
+    "is_4_bed": false,
+    "is_whole_home": false,
+    "sold_out": false,
+    "bed_summary": "2 singles + 1 sofa bed (alt 2rm: 6 beds)"
   },
   {
     "id": "nagano-tokyu-rei",
@@ -53,7 +58,12 @@
     ],
     "address": "〒380-0822 長野県, 長野市, 南千歳1-28-3",
     "review_count": 3147,
-    "cancel_detail": "Free cancellation"
+    "cancel_detail": "Free cancellation",
+    "is_3_bed": true,
+    "is_4_bed": false,
+    "is_whole_home": false,
+    "sold_out": false,
+    "bed_summary": "3 singles (alt 2rm: 2 doubles)"
   },
   {
     "id": "jal-city-nagano",
@@ -62,7 +72,7 @@
     "area": "nagano",
     "area_label": "Nagano Stn",
     "rating": 8.5,
-    "room_summary": "2 non-smoking rooms · 600m to Nagano Stn",
+    "room_summary": "2 rm (1 smoking double!) · 600m to Nagano Stn",
     "total_jpy": 180036,
     "split_jpy": 90018,
     "alt_option": null,
@@ -81,7 +91,12 @@
     ],
     "address": "〒380-0834 長野県, 長野市, 問卸所町1221",
     "review_count": 2547,
-    "cancel_detail": "Free cancellation"
+    "cancel_detail": "Free cancellation",
+    "is_3_bed": false,
+    "is_4_bed": false,
+    "is_whole_home": false,
+    "sold_out": false,
+    "bed_summary": "2 rm: 1 non-smoking single + 1 smoking double"
   },
   {
     "id": "chisun-grand-nagano",
@@ -109,7 +124,12 @@
     ],
     "address": "〒380-0823 長野県, 長野市, 南千歳2-17-1",
     "review_count": 2098,
-    "cancel_detail": "Free cancellation"
+    "cancel_detail": "Free cancellation",
+    "is_3_bed": false,
+    "is_4_bed": false,
+    "is_whole_home": false,
+    "sold_out": false,
+    "bed_summary": "2 rm: 2 grand queens"
   },
   {
     "id": "dormy-inn-nagano",
@@ -118,7 +138,7 @@
     "area": "nagano",
     "area_label": "Nagano Stn",
     "rating": 8.6,
-    "room_summary": "2 non-smoking rooms · 250m to Nagano Stn",
+    "room_summary": "3 single rooms · 250m to Nagano Stn",
     "total_jpy": 231912,
     "split_jpy": 115956,
     "alt_option": null,
@@ -137,7 +157,12 @@
       "https://cf.bstatic.com/xdata/images/hotel/max500/906040478.jpg?k=97ce55dfdee3daa4fd40936db8a2cb64543cc5b958f2f828b806123faa4d0079&o="
     ],
     "address": "〒380-0826 長野県, 長野市, 南長野北石堂町1373-1",
-    "review_count": 1271
+    "review_count": 1271,
+    "is_3_bed": true,
+    "is_4_bed": false,
+    "is_whole_home": false,
+    "sold_out": false,
+    "bed_summary": "3 single rooms (3 single beds)"
   },
   {
     "id": "hotel-kokusai-21",
@@ -151,7 +176,7 @@
     "split_jpy": 82050,
     "alt_option": "2 rooms: ¥170,900 total (¥85,450 ea)",
     "free_cancel": true,
-    "fits_4_plus": false,
+    "fits_4_plus": true,
     "no_height_limit": true,
     "height_warning": null,
     "parking": "¥1,000/stay · Open-air lot (no height limit)",
@@ -165,7 +190,12 @@
     ],
     "address": "〒380-0838 長野県, 長野市, 県町576",
     "review_count": 2134,
-    "cancel_detail": "Free cancellation"
+    "cancel_detail": "Free cancellation",
+    "is_3_bed": true,
+    "is_4_bed": true,
+    "is_whole_home": false,
+    "sold_out": false,
+    "bed_summary": "1rm: 2 singles + 1 sofa (alt 2rm: 4 singles)"
   },
   {
     "id": "five-peaks-ryuoo",
@@ -193,7 +223,12 @@
     ],
     "address": "〒381-0405 長野県, 下高井郡, 山ノ内町夜間瀬１００９０",
     "review_count": 29,
-    "cancel_detail": "Free cancellation"
+    "cancel_detail": "Free cancellation",
+    "is_3_bed": false,
+    "is_4_bed": true,
+    "is_whole_home": true,
+    "sold_out": false,
+    "bed_summary": "Entire 3BR apt: 4 singles + 2 futons"
   },
   {
     "id": "inaka-lodge",
@@ -221,7 +256,12 @@
     ],
     "address": "〒383-0043 長野県, 中野市, 大字三ツ和　小沼308",
     "review_count": 22,
-    "cancel_detail": "Free cancellation"
+    "cancel_detail": "Free cancellation",
+    "is_3_bed": false,
+    "is_4_bed": false,
+    "is_whole_home": false,
+    "sold_out": false,
+    "bed_summary": "2 queen rooms (2 queen beds)"
   },
   {
     "id": "t-hotel-ryuoo",
@@ -249,7 +289,12 @@
     ],
     "address": "〒381-0405 長野県, 山ノ内町, Yamanouchi-machi Yomase 11700-24",
     "review_count": 158,
-    "cancel_detail": "Free cancellation"
+    "cancel_detail": "Free cancellation",
+    "is_3_bed": true,
+    "is_4_bed": false,
+    "is_whole_home": false,
+    "sold_out": false,
+    "bed_summary": "Superior triple (3 beds, breakfast incl.)"
   },
   {
     "id": "shiga-ishinoyu",
@@ -263,7 +308,7 @@
     "split_jpy": 120750,
     "alt_option": null,
     "free_cancel": false,
-    "fits_4_plus": false,
+    "fits_4_plus": true,
     "no_height_limit": false,
     "height_warning": null,
     "parking": "On-mountain lot (4WD + studless + fill gas in Yamanouchi)",
@@ -277,7 +322,12 @@
     ],
     "address": "〒381-0401 長野県, 山ノ内町, 長野県下高井郡山ノ内町大字平穏字志賀７１４８番地３１",
     "review_count": 6,
-    "cancel_detail": "See property"
+    "cancel_detail": "See property",
+    "is_3_bed": false,
+    "is_4_bed": true,
+    "is_whole_home": false,
+    "sold_out": false,
+    "bed_summary": "2 singles + 2 futons (4 beds)"
   },
   {
     "id": "togoro-nozawa",
@@ -305,7 +355,12 @@
     ],
     "address": "〒389-2502 長野県, 野沢温泉村, Toyosato 4394",
     "review_count": 124,
-    "cancel_detail": "Free cancellation"
+    "cancel_detail": "¥208,080 non-ref / ¥210,800 free cancel til Dec 31",
+    "is_3_bed": true,
+    "is_4_bed": false,
+    "is_whole_home": false,
+    "sold_out": false,
+    "bed_summary": "3 futons (16m², shared bath, 1 left)"
   },
   {
     "id": "masuya-ryokan",
@@ -314,7 +369,7 @@
     "area": "nozawa",
     "area_label": "Nozawa",
     "rating": 9.2,
-    "room_summary": "Traditional ryokan · Nozawa Onsen",
+    "room_summary": "Sold out Jan 7–11 (Dec 29 check) · Nozawa Onsen",
     "total_jpy": 232800,
     "split_jpy": 116400,
     "alt_option": null,
@@ -333,7 +388,12 @@
     ],
     "address": "〒389-2502 長野県, 野沢温泉村, 野沢温泉村豊郷9507",
     "review_count": 16,
-    "cancel_detail": "Free cancellation"
+    "cancel_detail": "Free cancellation",
+    "is_3_bed": false,
+    "is_4_bed": false,
+    "is_whole_home": false,
+    "sold_out": true,
+    "bed_summary": "Sold out on Booking.com for Jan 7–11 (checked Dec 29)"
   },
   {
     "id": "hakuba-alpine",
@@ -342,7 +402,7 @@
     "area": "hakuba",
     "area_label": "Hakuba",
     "rating": 9.2,
-    "room_summary": "Mountain hotel · Hakuba Valley",
+    "room_summary": "Sold out Jan 7–11 (Dec 29 check) · Hakuba Valley",
     "total_jpy": 178200,
     "split_jpy": 89100,
     "alt_option": null,
@@ -361,7 +421,12 @@
     ],
     "address": "〒399-9301 長野県, 白馬村, 八方5706",
     "review_count": 242,
-    "cancel_detail": "Free cancellation"
+    "cancel_detail": "Free cancellation",
+    "is_3_bed": false,
+    "is_4_bed": false,
+    "is_whole_home": false,
+    "sold_out": true,
+    "bed_summary": "Sold out on Booking.com for Jan 7–11 (checked Dec 29)"
   },
   {
     "id": "hakuba-snow-fox",
@@ -389,7 +454,12 @@
     ],
     "address": "〒399-9301 長野県, 白馬村, 1612-17 Hokujo, Hakuba Hakuba Snow Fox",
     "review_count": 130,
-    "cancel_detail": "Non-refundable"
+    "cancel_detail": "Non-refundable · breakfast incl.",
+    "is_3_bed": true,
+    "is_4_bed": false,
+    "is_whole_home": false,
+    "sold_out": false,
+    "bed_summary": "2 bunks + 1 queen (25m², shared bath, 1 left)"
   },
   {
     "id": "sejour-mint-hakuba",
@@ -398,7 +468,7 @@
     "area": "hakuba",
     "area_label": "Hakuba",
     "rating": 9.5,
-    "room_summary": "Lodge hotel · Hakuba Valley",
+    "room_summary": "Sold out Jan 7–11 (Dec 29 check) · Hakuba Valley",
     "total_jpy": 192780,
     "split_jpy": 96390,
     "alt_option": null,
@@ -417,7 +487,12 @@
     ],
     "address": "〒399-9211 長野県, 白馬村, Kamishiro 22201-68",
     "review_count": 229,
-    "cancel_detail": "Non-refundable"
+    "cancel_detail": "Non-refundable",
+    "is_3_bed": false,
+    "is_4_bed": false,
+    "is_whole_home": false,
+    "sold_out": true,
+    "bed_summary": "Sold out on Booking.com for Jan 7–11 (checked Dec 29)"
   },
   {
     "id": "le-grand-karuizawa",
@@ -427,8 +502,8 @@
     "area_label": "Karuizawa",
     "rating": 8.9,
     "room_summary": "Upscale hotel · 32m Shinkansen to Nagano",
-    "total_jpy": 208440,
-    "split_jpy": 104220,
+    "total_jpy": 213408,
+    "split_jpy": 106704,
     "alt_option": null,
     "free_cancel": true,
     "fits_4_plus": false,
@@ -445,6 +520,11 @@
     ],
     "address": "〒389-0102 長野県, 軽井沢町, 軽井沢469-4",
     "review_count": 606,
-    "cancel_detail": "Free cancellation"
+    "cancel_detail": "Free cancel til Dec 31 · pay at property",
+    "is_3_bed": true,
+    "is_4_bed": false,
+    "is_whole_home": false,
+    "sold_out": false,
+    "bed_summary": "Superior Twin (39m²): 1 single + 2 doubles (1 left)"
   }
 ]

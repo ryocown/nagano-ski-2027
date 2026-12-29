@@ -58,6 +58,9 @@
     filters: {
       freeCancel: false,
       fits4: false,
+      bed3: false,
+      bed4: false,
+      wholeHome: false,
       under100k: false,
       noHeightLimit: false,
     },
@@ -600,9 +603,9 @@
     for (const f of state.facilities) {
       const el = document.createElement('button');
       el.type = 'button';
-      el.className = 'marker-lodging';
+      el.className = `marker-lodging${f.sold_out ? ' sold-out' : ''}`;
       el.textContent = yenShort(f.split_jpy);
-      el.title = `${f.name} — ${yen(f.split_jpy)}/ea`;
+      el.title = `${f.name} — ${yen(f.split_jpy)}/ea${f.sold_out ? ' (Sold Out)' : ''}`;
       el.style.zIndex = '2';
       el.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -730,10 +733,13 @@
         if (state.area !== 'all' && f.area !== state.area) return false;
         if (state.filters.freeCancel && !f.free_cancel) return false;
         if (state.filters.fits4 && !f.fits_4_plus) return false;
+        if (state.filters.bed3 && !f.is_3_bed) return false;
+        if (state.filters.bed4 && !f.is_4_bed) return false;
+        if (state.filters.wholeHome && !f.is_whole_home) return false;
         if (state.filters.under100k && f.split_jpy > 100000) return false;
         if (state.filters.noHeightLimit && !f.no_height_limit) return false;
         if (q) {
-          const hay = [f.name, f.name_jp, f.area_label, f.parking, f.room_summary, f.features, f.address]
+          const hay = [f.name, f.name_jp, f.area_label, f.parking, f.room_summary, f.bed_summary, f.features, f.address]
             .filter(Boolean)
             .join(' ')
             .toLowerCase();
@@ -803,7 +809,7 @@
         const thumb = f.photos && f.photos.length ? f.photos[0] : FALLBACK_SVG;
         const isSelected = state.selectedType === 'facility' && state.selectedId === f.id;
         return `
-          <div class="stay-card ${isSelected ? 'selected' : ''}" role="button" tabindex="0" data-facility-id="${escapeHtml(f.id)}">
+          <div class="stay-card ${isSelected ? 'selected' : ''}${f.sold_out ? ' sold-out' : ''}" role="button" tabindex="0" data-facility-id="${escapeHtml(f.id)}">
             <div class="stay-card-main">
               <div class="stay-thumb">
                 <img src="${escapeHtml(thumb)}" alt="${escapeHtml(f.name)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${FALLBACK_SVG}'" />
@@ -815,11 +821,15 @@
                     <h3 class="stay-name">${escapeHtml(f.name)}</h3>
                     <span class="area-tag">${escapeHtml(f.area_label || AREA_LABELS[f.area] || f.area)}</span>
                   </div>
-                  <div class="stay-sub">${escapeHtml(f.room_summary || '')}</div>
+                  <div class="stay-sub">${escapeHtml(f.bed_summary || f.room_summary || '')}</div>
                 </div>
                 <div class="stay-badges">
-                  ${f.free_cancel ? '<span class="mini-badge green">Free Cancel</span>' : '<span class="mini-badge amber">Check Cancel</span>'}
+                  ${f.sold_out ? '<span class="mini-badge soldout">Sold Out</span>' : ''}
+                  ${f.is_whole_home ? '<span class="mini-badge teal">Whole Home</span>' : ''}
+                  ${f.is_3_bed ? '<span class="mini-badge indigo">3 Bed</span>' : ''}
+                  ${f.is_4_bed ? '<span class="mini-badge purple">4 Bed</span>' : ''}
                   ${f.fits_4_plus ? '<span class="mini-badge violet">Fits 4+</span>' : ''}
+                  ${!f.sold_out ? (f.free_cancel ? '<span class="mini-badge green">Free Cancel</span>' : '<span class="mini-badge amber">Check Cancel</span>') : ''}
                   ${f.no_height_limit ? '<span class="mini-badge blue">No H-Limit</span>' : ''}
                   ${f.height_warning ? `<span class="mini-badge rose">${escapeHtml(f.height_warning)}</span>` : ''}
                 </div>
@@ -898,8 +908,12 @@
         ${fac.name_jp ? `<p class="detail-jp-name">${escapeHtml(fac.name_jp)}</p>` : ''}
         <div class="detail-badges">
           <span class="mini-badge">${escapeHtml(fac.area_label || AREA_LABELS[fac.area] || fac.area)}</span>
-          ${fac.free_cancel ? '<span class="mini-badge green">Free Cancel</span>' : '<span class="mini-badge amber">Check Cancellation</span>'}
+          ${fac.sold_out ? '<span class="mini-badge soldout">Sold Out (Dec 29)</span>' : ''}
+          ${fac.is_whole_home ? '<span class="mini-badge teal">Whole Home</span>' : ''}
+          ${fac.is_3_bed ? '<span class="mini-badge indigo">3 Bed</span>' : ''}
+          ${fac.is_4_bed ? '<span class="mini-badge purple">4 Bed</span>' : ''}
           ${fac.fits_4_plus ? '<span class="mini-badge violet">Fits 4+</span>' : ''}
+          ${!fac.sold_out ? (fac.free_cancel ? '<span class="mini-badge green">Free Cancel</span>' : '<span class="mini-badge amber">Check Cancellation</span>') : ''}
           ${fac.no_height_limit ? '<span class="mini-badge blue">No H-Limit</span>' : ''}
           ${fac.height_warning ? `<span class="mini-badge rose">${escapeHtml(fac.height_warning)}</span>` : ''}
         </div>
@@ -920,6 +934,11 @@
       </div>
 
       <div class="detail-info-grid">
+        ${
+          fac.bed_summary
+            ? `<div class="info-row"><span class="info-row-label">Beds</span><span class="info-row-val">${escapeHtml(fac.bed_summary)}</span></div>`
+            : ''
+        }
         <div class="info-row">
           <span class="info-row-label">Parking</span>
           <span class="info-row-val">${escapeHtml(fac.parking || 'Confirm parking directly with property')}</span>
